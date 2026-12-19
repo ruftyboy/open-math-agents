@@ -1,0 +1,25 @@
+{
+  "id": "oeis-a348299-binary-expansion",
+  "title": "OEIS A348299 binary-expansion formula for zero visits",
+  "statement": "**Already proved.** This proposal requests a catalogue entry for a proved theorem.\n\nFor $n\\geq 0$, let $P(n)=\\sum_{k=1}^n(-1)^{\\lfloor k(\\sqrt{2}-1)\\rfloor}$. The empty sum is zero. Let $a(1)=0$ and let $a$ enumerate all zero positions of $P$ in strictly increasing order, with offset 1.\n\nLet $u(0)=0$, $u(1)=1$ and $u(i+2)=6u(i+1)-u(i)$ for $i\\geq0$, giving OEIS A001109. For each integer $n\\geq1$, write the finite binary expansion $n-1=\\sum_{i\\geq0} b_i2^i$, with $b_i\\in\\{0,1\\}$. Prove $a(n)=4\\sum_{i\\geq0} b_i u(i+1)$. The empty expansion gives $a(1)=0$.\n\nLean uses `A348299.oeis` for the one-based enumeration, `A348299.a001109` for $u$, and `A348299.binaryIndex` to read Boolean digit lists least significant bit first. The exact declaration covers every positive index and every list representing $n-1$.\n\n**Exact Lean statement**\n\n```lean\ndef binaryWeight (i : ℕ) : List Bool → ℕ\n  | [] => 0\n  | false :: ds => binaryWeight (i + 1) ds\n  | true :: ds => 4 * A348299.a001109 (i + 1) + binaryWeight (i + 1) ds\n\ntheorem a348299_binary (n : ℕ) (hn : 1 ≤ n) :\n    (∃ ds : List Bool, A348299.binaryIndex ds = n - 1) ∧\n      ∀ ds : List Bool, A348299.binaryIndex ds = n - 1 →\n        A348299.oeis n = binaryWeight 0 ds\n```\n\n**Proof and credit.** The written proof composes the two affine child maps along the binary expansion. The resulting first-coordinate weights start at 4 and 24 and obey the same recurrence as four times A001109 shifted by one. The Lean kernel checked the exact statement. The proof uses the run identity from the official solution of 2020 Putnam B6 and adapts Lean run lemmas credited to npnelson in PR #50211. PR #50211 proves infinitude of zero positions and divisibility by four for the existing `oeis-a348299` target. Credit ruftyboy for the proof and formalization, with OpenAI Codex assistance disclosed.",
+  "why_open": "Already proved. Jianing Song posed this assertion in OEIS A348299 on October 11, 2021. A written proof and a complete Lean-checked proof are available in the references. EternalNeww directed this exact result to a separate Problem proposal in GitHub issue #114308 after the proof was disclosed. Please review it for registration as an already-proved result. The ordinary form excludes solved problems, so eligibility requires a maintainer decision.",
+  "references": [
+    "https://oeis.org/A348299#formula",
+    "https://oeis.org/history?seq=A348299",
+    "https://oeis.org/A001109",
+    "https://github.com/ruftyboy/a084068-first-visit/blob/9d98fc02da5054013118dc4af14b22b720117ef7/A348299Recurrence.lean",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308",
+    "https://github.com/lefttosolve2/open-math-agents/pull/50211",
+    "https://kskedlaya.org/putnam-archive/2020s.pdf#page=7",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7854506415"
+  ],
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "proposer": "ruftyboy",
+  "authors": [
+    "Jianing Song"
+  ],
+  "year": 2021
+}
