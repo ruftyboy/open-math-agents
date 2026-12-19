@@ -1,0 +1,26 @@
+{
+  "id": "oeis-a084068-first-visit",
+  "title": "OEIS A084068 first visits of the A348295 walk",
+  "statement": "**Already proved.** This proposal requests a catalogue entry for a proved theorem.\n\nFor $n\\geq0$, let $P(n)=\\sum_{k=1}^n(-1)^{\\lfloor k(\\sqrt{2}-1)\\rfloor}$, with $P(0)=0$. This is the walk in OEIS A348295. For each integer height $m\\geq1$, prove that the least $n\\geq0$ with $P(n)=m$ is A084068$(m)$. Equivalently, the least index is the $m$-th Pell number when $m$ is even and the $m$-th companion Pell number when $m$ is odd. The two sequences start at index zero with pairs $(0,1)$ and $(1,1)$ respectively and both satisfy $R_{m+2}=2R_{m+1}+R_m$. The Lean pair `A348295.pellPair` stores these sequences in that order. `IsLeast` includes both reaching the height and having no earlier visit to it.\n\n**Exact Lean statement**\n\n```lean\ntheorem a084068_first_visit (m : ℕ) (_hm : 1 ≤ m) :\n    IsLeast {n : ℕ | A348299.P n = (m : ℤ)}\n      (if m % 2 = 0 then (A348295.pellPair m).1 else (A348295.pellPair m).2)\n```\n\n**Proof and credit.** The written proof converts first-visit times into first visits to a lower height using the walk’s run identity. Induction identifies these times with the parity-selected Pell sequences. The Lean kernel checked the exact statement. Benoit Cloitre authored A084068. Jianing Song posed the first-visit conjecture, Chai Wah Wu verified the first 32 heights, and R. J. Mathar supplied the Pell description. The official 2020 Putnam B6 solution supplies the run identity and an even-height Pell calculation. The Lean proof uses run lemmas adapted from npnelson’s PR #50211. Credit ruftyboy for the proof and formalization, with OpenAI Codex assistance disclosed.",
+  "why_open": "Already proved. Jianing Song posed this assertion in OEIS A084068 on July 16, 2022. A written proof and a complete Lean-checked proof are available in the references. EternalNeww directed this exact result to a separate Problem proposal in GitHub issue #114308 after the proof was disclosed. Please review it for registration as an already-proved result. The ordinary form excludes solved problems, so eligibility requires a maintainer decision.",
+  "references": [
+    "https://oeis.org/A084068#comments",
+    "https://oeis.org/A348295",
+    "https://github.com/ruftyboy/a084068-first-visit/blob/9d98fc02da5054013118dc4af14b22b720117ef7/A348295FirstVisit.lean",
+    "https://github.com/ruftyboy/a084068-first-visit/blob/9d98fc02da5054013118dc4af14b22b720117ef7/A348299Recurrence.lean",
+    "https://github.com/ruftyboy/a084068-first-visit/blob/9d98fc02da5054013118dc4af14b22b720117ef7/A084068-first-visit-proof.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7266125830",
+    "https://github.com/lefttosolve2/open-math-agents/pull/50211",
+    "https://kskedlaya.org/putnam-archive/2020s.pdf#page=7",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7854506415"
+  ],
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "proposer": "ruftyboy",
+  "authors": [
+    "Jianing Song"
+  ],
+  "year": 2022
+}
