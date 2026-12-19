@@ -1,0 +1,25 @@
+{
+  "id": "oeis-a275655-integer-eighth-root",
+  "title": "OEIS A275655 integer eighth root of the exponential series",
+  "statement": "**Already proved.** This proposal requests a catalogue entry for a proved theorem.\n\nLet $A(n)=\\binom{6n}{3n}\\binom{2n}{n}$ for each integer $n\\geq0$.\n\nProve that there exists $F(x)\\in1+x\\mathbb{Z}[[x]]$ for which\n$$F(x)^8=\\exp\\left(\\sum_{n\\geq1} A(n)x^n/n\\right)$$\nin $\\mathbb{Q}[[x]]$. The exponential is formal and its argument has constant coefficient zero. The Lean statement embeds $F$ coefficientwise into rational power series. In positive degree $n$, the equation determines $[x^n]F$ from the earlier coefficients because it enters $[x^n]F^8$ with multiplier 8.\n\n**Exact Lean statement**\n\n```lean\ntheorem a275655_integer_eighth_root :\n    ∃ f : PowerSeries ℤ, PowerSeries.constantCoeff f = 1 ∧\n      (PowerSeries.map (Int.castRingHom ℚ) f) ^ 8 =\n        (PowerSeries.exp ℚ).subst\n          (PowerSeries.mk fun n => if n = 0 then 0 else\n            (((6 * n).choose (3 * n) * (2 * n).choose n : ℕ) : ℚ) / (n : ℚ))\n```\n\n**Proof and credit.** The written proof establishes prime-power Gauss congruences for the normalized coefficients for every prime, including two. An integral Euler product then gives the eighth root. The Lean kernel checked the exact statement. Peter Bala posed the assertion and supplied initial coefficients. A related general Gauss-congruence and Lagrange-inversion criterion is cited in the proof repository. Credit ruftyboy for the proof and formalization, with OpenAI Codex assistance disclosed.",
+  "why_open": "Already proved. Peter Bala posed this assertion in OEIS A275655 on August 4, 2016. A written proof and a complete Lean-checked proof are available in the references. EternalNeww directed this exact result to a separate Problem proposal in GitHub issue #114308 after the proof was disclosed. Please review it for registration as an already-proved result. The ordinary form excludes solved problems, so eligibility requires a maintainer decision.",
+  "references": [
+    "https://oeis.org/A275655#formula",
+    "https://oeis.org/history?seq=A275655&start=10",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655Series.lean",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655Arithmetic.lean",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655-integrality-proof.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7265704853",
+    "https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/CoefficientPowerGaussBaseline.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7854506415"
+  ],
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "proposer": "ruftyboy",
+  "authors": [
+    "Peter Bala"
+  ],
+  "year": 2016
+}
