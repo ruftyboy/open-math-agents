@@ -1,0 +1,26 @@
+{
+  "id": "oeis-a275655-integer-diagonal-series",
+  "title": "OEIS A275655 integer diagonal-power series",
+  "statement": "**Already proved.** This proposal requests a catalogue entry for a proved theorem.\n\nLet $A(n)=\\binom{6n}{3n}\\binom{2n}{n}$ for each integer $n\\geq0$.\n\nProve that there exists one series $G(x)\\in1+x\\mathbb{Z}[[x]]$ such that $[x^n]G(x)^{8n}=A(n)$ for every integer $n\\geq0$. Here $[x^n]$ extracts the coefficient of degree $n$, and the $n=0$ identity is $1=1$. In positive degree $n$, the equation determines $[x^n]G$ from the earlier coefficients because it enters with multiplier $8n$.\n\n**Exact Lean statement**\n\n```lean\ntheorem a275655_integer_diagonal :\n    ∃ g : PowerSeries ℤ, PowerSeries.constantCoeff g = 1 ∧\n      ∀ n : ℕ, PowerSeries.coeff n (g ^ (8 * n)) =\n        (((6 * n).choose (3 * n) * (2 * n).choose n : ℕ) : ℤ)\n```\n\n**Proof and credit.** The written proof constructs the series using the integral compositional inverse of x times the eighth power of the normalized exponential root. A formal differentiation argument verifies the coefficient identity in every degree. The Lean kernel checked the exact statement. Peter Bala posed the assertion and supplied initial coefficients. A related general Gauss-congruence and Lagrange-inversion criterion is cited in the proof repository. Credit ruftyboy for the proof and formalization, with OpenAI Codex assistance disclosed.",
+  "why_open": "Already proved. Peter Bala posed this assertion in OEIS A275655 on August 4, 2016. A written proof and a complete Lean-checked proof are available in the references. EternalNeww directed this exact result to a separate Problem proposal in GitHub issue #114308 after the proof was disclosed. Please review it for registration as an already-proved result. The ordinary form excludes solved problems, so eligibility requires a maintainer decision.",
+  "references": [
+    "https://oeis.org/A275655#formula",
+    "https://oeis.org/history?seq=A275655&start=10",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655Diagonal.lean",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655Series.lean",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655Arithmetic.lean",
+    "https://github.com/ruftyboy/a275655-integrality/blob/164bf683af9ce1f7d095ec424d5b1175c477aff9/A275655-integrality-proof.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7265704853",
+    "https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/CoefficientPowerGaussBaseline.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/114308#issuecomment-7854506415"
+  ],
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "proposer": "ruftyboy",
+  "authors": [
+    "Peter Bala"
+  ],
+  "year": 2016
+}
